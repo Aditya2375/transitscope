@@ -1,0 +1,16 @@
+{
+  "name": "transitscope",
+  "version": "1.0.0",
+  "description": "A box-least-squares transit search that runs in the browser on 60 real Kepler light curves, with vetting tests for eclipsing-binary false positives. Data from the NASA Exoplanet Archive and MAST. Zero runtime dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test": "make test",
+    "test:browser": "node tests/browser.mjs",
+    "serve": "python3 -m http.server 8000 --directory docs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1"
+  }
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transitscope - searching real Kepler light curves for planet transits</title>
+<meta name="description" content="A box-least-squares transit search that runs in your browser on 60 real Kepler stars, with vetting tests that try to tell planets from eclipsing binaries. Data: NASA Exoplanet Archive and MAST.">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap head-row">
+    <div class="brand"><img src="icon.svg" alt="" width="34" height="34"><div><h1>Transitscope</h1><p class="tag">real Kepler stars, searched in your browser</p></div></div>
+    <nav>
+      <a href="#play" data-tab="play" class="tab on">Playground</a>
+      <a href="#results" data-tab="results" class="tab">Results</a>
+      <a href="#method" data-tab="method" class="tab">Method</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section id="tab-play" class="panel">
+    <p class="lede">When a planet crosses in front of its star, the star dims for a few hours, again and again. Pick one of 60 real Kepler stars. Your browser flattens its light curve and tries about 24,000 orbital periods to find the repeating dip. Some of these stars host confirmed planets. The others turned out to be <strong>false positives</strong>, mostly eclipsing binary stars.</p>
+    <div class="ask-bar">
+      <select id="k-select" aria-label="Kepler star"></select>
+    </div>
+    <div class="chips" id="status"></div>
+    <h3>Search result</h3>
+    <pre class="md chart tall" id="trace"></pre>
+  </section>
+
+  <section id="tab-results" class="panel hidden">
+    <p class="lede">Every number below is computed in your browser from the stored light curves and search results. The tests in Node check the same numbers.</p>
+    <div id="results-grid"></div>
+  </section>
+
+  <section id="tab-method" class="panel hidden">
+    <dl class="method-dl">
+      <dt>The data</dt><dd>60 stars from the Kepler cumulative table of the NASA Exoplanet Archive: stars with exactly one KOI that passes the cuts: period 2 to 30 days, model SNR above 25, depth above 400 ppm and Kepler magnitude below 14.5. 30 are CONFIRMED planets and 30 are FALSE POSITIVE, drawn at random from those that pass; the list is in tools/selected.json. 9 of the 30 planet stars have other KOIs that fail the cuts, and none of the false-positive stars do. That is a class difference: a planet star's light curve can contain other planets' dips. Light curves are Kepler long-cadence files from MAST, reduced to an hourly series of PDCSAP flux with bad-quality points removed. Raw files are not in this repository.</dd>
+      <dt>The search</dt><dd>Each light curve is divided by its per-quarter median, flattened with a running median (72 hours) and rebinned to 2 hours. A box-least-squares search then tries 23,887 periods from 2 to 30 days and box widths of 2 to 8 hours. It is written from the published idea (Kovacs, Zucker and Mazeh, 2002).</dd>
+      <dt>The vetting tests</dt><dd>Depth of the dip, difference between odd and even dips, and a dip at phase 0.5, the signature of a second eclipse. Each is a number, and a threshold turns it into a false-positive flag.</dd>
+      <dt>Dev and held-out stars</dt><dd>A third of each class is held out. Thresholds are picked on the 40 dev stars only and reported on the 20 held-out stars. The star selection, the 2 to 30 day range, the split and the threshold grids were chosen by the author. The depth grid starts at 2000 ppm and the chosen depth threshold is its lowest value, so a lower cut was not tried. With 20 stars, one star moves a rate by 10 points, so read the tables as small-sample evidence.</dd>
+      <dt>What is by construction</dt><dd>False positives from eclipsing binaries are deep, so depth separates them. Stars were chosen with high model SNR, so the search is not tested on faint planets.</dd>
+      <dt>Limits</dt><dd>Flux depths above about 3.2% are clipped when stored. Only 60 stars, one period range, and no real vetting pipeline. This is not a planet-discovery tool.</dd>
+    </dl>
+    <p class="fine">Data credit: NASA Exoplanet Archive and the Mikulski Archive for Space Telescopes (Kepler mission data). NASA data is public domain.</p>
+  </section>
+</main>
+<footer><div class="wrap">MIT licensed. Data: NASA Exoplanet Archive and MAST (Kepler), public domain. Real archive data, no hardware.</div></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+{
+ "cfg": {
+  "pmin": 2,
+  "pmax": 30,
+  "span": 1470,
+  "tol": 0.01
+ },
+ "recovery": [
+  [
+   "planet",
+   "dev",
+   20,
+   17,
+   0,
+   3
+  ],
+  [
+   "planet",
+   "held",
+   10,
+   9,
+   0,
+   1
+  ],
+  [
+   "false positive",
+   "dev",
+   20,
+   18,
+   2,
+   0
+  ],
+  [
+   "false positive",
+   "held",
+   10,
+   9,
+   0,
+   1
+  ]
+ ],
+ "features": [
+  [
+   "planet",
+   30,
+   485,
+   1.3,
+   0.6,
+   70
+  ],
+  [
+   "false positive",
+   30,
+   16680,
+   3.9,
+   -2.3,
+   522
+  ]
+ ],
+ "classifiers": [
+  [
+   "dip depth (ppm)",
+   "2000",
+   82.5,
+   "7 of 10",
+   "1 of 10",
+   80
+  ],
+  [
+   "odd-even difference (sigma)",
+   "2",
+   65,
+   "7 of 10",
+   "4 of 10",
+   65
+  ],
+  [
+   "secondary dip (sigma)",
+   "8",
+   65,
+   "1 of 10",
+   "1 of 10",
+   50
+  ],
+  [
+   "search SNR",
+   "200",
+   77.5,
+   "6 of 10",
+   "1 of 10",
+   75
+  ],
+  [
+   "any of the first three",
+   "2000 / 2 / 8",
+   72.5,
+   "9 of 10",
+   "5 of 10",
+   70
+  ]
+ ]
+}
