@@ -9,20 +9,58 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <div class="wrap head-row">
-    <div class="brand"><img src="icon.svg" alt="" width="34" height="34"><div><h1>Transitscope</h1><p class="tag">real Kepler stars, searched in your browser</p></div></div>
-    <nav>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#play"><img src="icon.svg" alt="" width="26" height="26"><span>Transitscope</span></a>
+    <nav aria-label="Sections">
       <a href="#play" data-tab="play" class="tab on">Playground</a>
       <a href="#results" data-tab="results" class="tab">Results</a>
       <a href="#method" data-tab="method" class="tab">Method</a>
     </nav>
+    <a class="src" href="https://github.com/Aditya2375/transitscope">Source</a>
   </div>
 </header>
-<main class="wrap">
-  <section id="tab-play" class="panel">
-    <p class="lede">When a planet crosses in front of its star, the star dims for a few hours, again and again. Pick one of 60 real Kepler stars. Your browser flattens its light curve and tries about 24,000 orbital periods to find the repeating dip. Some of these stars host confirmed planets. The others turned out to be <strong>false positives</strong>, mostly eclipsing binary stars.</p>
+
+<main>
+  <section class="hero wrap">
+    <p class="eyebrow">kepler light curves &middot; 60 real stars &middot; search in the browser</p>
+    <h1>Planets dip 485 ppm.<br>Eclipsing binaries dip 16,680.</h1>
+    <p class="lede">Transitscope runs a box-least-squares transit search on 60 real Kepler light curves, then tries to tell the confirmed planets from the false positives, mostly eclipsing binary stars. A single depth cut at 2,000 ppm catches 7 of 10 held-out false positives and wrongly flags 1 of 10 planets. The search recovers the archive period for 26 of 30 planets and 27 of 30 false positives. It is a toy next to a real vetting pipeline, and the numbers below say where it fails.</p>
+  </section>
+
+  <figure class="curve wrap" aria-label="Sketch of a light curve with a transit dip and a depth threshold">
+    <svg viewBox="0 0 900 200" role="img" aria-label="A noisy flat light curve with a box-shaped dip, a dashed depth threshold line and axis labels">
+      <line x1="20" y1="160" x2="880" y2="160" stroke="#2a3341"/>
+      <line x1="20" y1="30" x2="20" y2="160" stroke="#2a3341"/>
+      <g stroke="#1b2230">
+        <line x1="20" y1="60" x2="880" y2="60"/><line x1="20" y1="95" x2="880" y2="95"/><line x1="20" y1="130" x2="880" y2="130"/>
+      </g>
+      <polyline fill="none" stroke="#f0a83c" stroke-width="1.4" stroke-linejoin="round" points="20.0,66.1 27.2,73.2 34.4,65.7 41.6,71.5 48.8,66.1 56.0,72.3 63.2,74.9 70.4,69.7 77.6,78.2 84.8,67.5 92.0,70.3 99.2,68.9 106.4,70.9 113.6,73.5 120.8,64.3 127.9,65.5 135.1,65.3 142.3,67.5 149.5,80.6 156.7,72.7 163.9,69.1 171.1,69.7 178.3,70.3 185.5,71.8 192.7,76.0 199.9,72.2 207.1,73.0 214.3,73.2 221.5,74.0 228.7,70.5 235.9,72.5 243.1,75.3 250.3,71.8 257.5,70.9 264.7,70.6 271.9,66.8 279.1,71.9 286.3,73.1 293.5,72.5 300.7,70.6 307.9,75.7 315.1,67.8 322.3,70.8 329.5,72.8 336.7,77.8 343.8,70.6 351.0,70.4 358.2,69.6 365.4,73.6 372.6,70.2 379.8,67.6 387.0,73.6 394.2,64.3 401.4,70.8 408.6,75.0 415.8,70.0 423.0,69.5 430.2,72.6 437.4,73.2 444.6,68.7 451.8,78.0 459.0,70.4 466.2,69.7 473.4,93.8 480.6,98.3 487.8,98.1 495.0,90.2 502.2,94.0 509.4,97.9 516.6,102.5 523.8,98.9 531.0,101.4 538.2,94.5 545.4,91.6 552.6,100.6 559.7,94.5 566.9,96.5 574.1,77.0 581.3,67.5 588.5,74.5 595.7,64.9 602.9,64.9 610.1,73.6 617.3,69.4 624.5,69.6 631.7,71.9 638.9,67.1 646.1,75.3 653.3,65.1 660.5,72.7 667.7,67.8 674.9,66.2 682.1,74.0 689.3,76.6 696.5,69.6 703.7,69.6 710.9,64.3 718.1,74.6 725.3,74.3 732.5,67.7 739.7,68.8 746.9,64.6 754.1,70.0 761.3,68.5 768.5,70.6 775.6,73.9 782.8,63.7 790.0,67.8 797.2,71.1 804.4,72.4 811.6,72.3 818.8,67.6 826.0,72.5 833.2,73.2 840.4,68.1 847.6,69.7 854.8,67.6 862.0,70.7 869.2,67.4 876.4,67.6"/>
+      <rect x="471" y="69" width="95" height="28" fill="none" stroke="#56cfe1" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <line x1="20" y1="97" x2="880" y2="97" stroke="#56cfe1" stroke-width="1" stroke-dasharray="2 6" opacity=".55"/>
+      <text x="600" y="94" font-family="ui-monospace, monospace" font-size="10" fill="#56cfe1">2,000 ppm depth cut</text>
+      <text x="471" y="114" font-family="ui-monospace, monospace" font-size="10" fill="#f0a83c">transit dip</text>
+      <text x="24" y="26" font-family="ui-monospace, monospace" font-size="10" fill="#7d8798">relative flux</text>
+      <text x="24" y="176" font-family="ui-monospace, monospace" font-size="10" fill="#7d8798">time (days, folded)</text>
+      <text x="880" y="176" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#4d5768">sketch, not a specific star</text>
+    </svg>
+    <figcaption>The shape the search fits: a flat line, a box-shaped dip, and a depth that separates small planets from grazing binaries.</figcaption>
+  </figure>
+
+  <div class="wrap"><section class="stats" aria-label="Headline measurements">
+    <div class="stat"><span class="n">26/30</span><span class="l">planet stars recovered at the archive period</span><span class="s">27/30 false positives too</span></div>
+    <div class="stat"><span class="n">2,000</span><span class="l">ppm depth cut, the one test no other beats</span><span class="s">7 of 10 held-out false positives caught</span></div>
+    <div class="stat"><span class="n">1/10</span><span class="l">held-out planets wrongly flagged by that cut</span><span class="s">80% balanced accuracy</span></div>
+    <div class="stat"><span class="n">485</span><span class="l">ppm median dip depth, planets</span><span class="s">16,680 ppm for false positives</span></div>
+  </section></div>
+
+  <section id="tab-play" class="panel wrap">
+    <div class="panel-head">
+      <h2>Pick a star</h2>
+      <p class="fine">Your browser flattens the light curve and tries 23,887 orbital periods between 2 and 30 days. It takes about two seconds. Some of these stars host confirmed planets; the others are false positives, mostly eclipsing binaries.</p>
+    </div>
     <div class="ask-bar">
+      <label class="klabel" for="k-select">Kepler star</label>
       <select id="k-select" aria-label="Kepler star"></select>
     </div>
     <div class="chips" id="status"></div>
@@ -30,12 +68,19 @@
     <pre class="md chart tall" id="trace"></pre>
   </section>
 
-  <section id="tab-results" class="panel hidden">
-    <p class="lede">Every number below is computed in your browser from the stored light curves and search results. The tests in Node check the same numbers.</p>
+  <section id="tab-results" class="panel wrap hidden">
+    <div class="panel-head">
+      <h2>Results</h2>
+      <p class="fine">Every number below is computed in your browser from the stored light curves and search results, and the tests in Node check the same numbers. 40 stars are dev, 20 are held out; one held-out star moves a rate by 10 points, so read these as small-sample evidence.</p>
+    </div>
     <div id="results-grid"></div>
   </section>
 
-  <section id="tab-method" class="panel hidden">
+  <section id="tab-method" class="panel wrap hidden">
+    <div class="panel-head">
+      <h2>Method</h2>
+      <p class="fine">Real archive data, no hardware, no claim to find new planets.</p>
+    </div>
     <dl class="method-dl">
       <dt>The data</dt><dd>60 stars from the Kepler cumulative table of the NASA Exoplanet Archive: stars with exactly one KOI that passes the cuts: period 2 to 30 days, model SNR above 25, depth above 400 ppm and Kepler magnitude below 14.5. 30 are CONFIRMED planets and 30 are FALSE POSITIVE, drawn at random from those that pass; the list is in tools/selected.json. 9 of the 30 planet stars have other KOIs that fail the cuts, and none of the false-positive stars do. That is a class difference: a planet star's light curve can contain other planets' dips. Light curves are Kepler long-cadence files from MAST, reduced to an hourly series of PDCSAP flux with bad-quality points removed. Raw files are not in this repository.</dd>
       <dt>The search</dt><dd>Each light curve is divided by its per-quarter median, flattened with a running median (72 hours) and rebinned to 2 hours. A box-least-squares search then tries 23,887 periods from 2 to 30 days and box widths of 2 to 8 hours. It is written from the published idea (Kovacs, Zucker and Mazeh, 2002).</dd>
